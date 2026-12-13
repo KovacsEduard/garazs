@@ -2,7 +2,7 @@ const sites=[
   {name:"Mazda MX5",plate:"MAZDA MX5",owner:"@gramabence",desc:"Autós projekt, külön weboldalon.",url:"https://gramabence.github.io/Kocsim/",tags:["Mazda MX-5","GitHub Pages"]},
   {name:"Porsche 911 GT3 RS",plate:"911 GT3RS",owner:"@kovacseduard",desc:"A Porsche 911 GT3 RS bemutatója.",url:"https://kovacseduard.github.io/porsche911GT3RS/",tags:["Porsche","GitHub Pages"]},
   {name:"G63",plate:"G63",owner:"@bbjazmin",desc:"Autós projekt, külön weboldalon.",url:"https://bbjazmin.github.io/bbj_G63/",tags:["G63","GitHub Pages"]},
-  {name:"Még üres hely",plate:"HAMAROSAN",owner:"",desc:"Ide kerül az utolsó oldal.",url:null,tags:["Hamarosan"]}
+  {name:"Mercedes-AMG GT",plate:"AMG GT",owner:"@milanminyonka",desc:"Autós projekt, külön weboldalon.",url:"https://milanminyonka.github.io/kocsi/",tags:["Mercedes-AMG GT","GitHub Pages"]}
 ];
 const $=s=>document.querySelector(s);
 const grid=$("#grid"),needle=$("#needle"),kmh=$("#kmh"),car=$("#car");
