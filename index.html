@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Garázs – autós weboldalak egy helyen</title>
+<meta name="claude:search" content="Autós témájú hub oldal, ahol négy iskolai weboldal érhető el egy helyen: két élő projekt (Kocsim, Porsche 911 GT3 RS) és két hamarosan érkező hely. Animált fordulatszámmérő, száguldó autó, keresés és szűrés, felfelé gomb. Garázs, autós portál, linkgyűjtő.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Racing+Sans+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero">
+  <div class="speed" id="speed" aria-hidden="true"></div>
+  <div class="hero-text">
+    <h1>Garázs</h1>
+    <p class="lead">Négy autós weboldal egy parkolóhelyen. Pörgesd fel a motort, és válassz!</p>
+    <button class="ignition" id="start" type="button">Indítás</button>
+  </div>
+  <div class="dash" aria-hidden="true">
+    <svg viewBox="-120 -120 240 240">
+      <defs>
+        <radialGradient id="face" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2f3a52"/><stop offset="1" stop-color="#10131a"/></radialGradient>
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#7d889f"/><stop offset="1" stop-color="#e8edf6"/></linearGradient>
+      </defs>
+      <circle r="116" fill="url(#rim)"/>
+      <circle r="106" fill="url(#face)"/>
+      <g id="ticks"></g>
+      <text id="kmh" y="46" text-anchor="middle" fill="#ffc21a" font-family="Racing Sans One" font-size="30">0</text>
+      <text y="64" text-anchor="middle" fill="#d8deea" font-family="Chakra Petch" font-size="11" opacity=".7">km/h</text>
+      <g id="needle" style="transform:rotate(-108deg)">
+        <polygon points="-3,10 3,10 1,-88 -1,-88" fill="#ff3b47"/>
+      </g>
+      <circle r="9" fill="#d8deea"/><circle r="4" fill="#10131a"/>
+    </svg>
+  </div>
+  <div class="car" id="car" aria-hidden="true">
+    <svg viewBox="0 0 320 110">
+      <defs>
+        <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5964"/><stop offset=".55" stop-color="#d1202e"/><stop offset="1" stop-color="#7e0f19"/></linearGradient>
+        <linearGradient id="bm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g class="exhaust"><circle cx="14" cy="76" r="6"/><circle cx="14" cy="76" r="6"/><circle cx="14" cy="76" r="6"/></g>
+      <polygon class="beam" points="300,66 330,50 330,84" fill="url(#bm)"/>
+      <path d="M12 80 C10 66 28 60 62 56 L98 32 C104 27 112 25 126 25 L196 25 C208 25 216 30 224 38 L246 56 C276 59 300 63 302 74 L302 84 L12 84 Z" fill="url(#paint)"/>
+      <path d="M104 37 L124 31 L156 31 L156 54 L88 54 Z" fill="#101725"/>
+      <path d="M162 31 L194 31 L214 54 L162 54 Z" fill="#101725"/>
+      <path d="M62 56 L246 56" stroke="#7e0f19" stroke-width="2"/>
+      <rect x="290" y="64" width="12" height="7" rx="3" fill="#fff6c9"/>
+      <rect x="12" y="66" width="8" height="6" rx="2" fill="#ff3b47"/>
+      <g><circle cx="72" cy="84" r="23" fill="#07080b"/><g class="wheel"><circle cx="72" cy="84" r="14" fill="#c7cedc"/><path d="M72 72V96M60 84H84M63.5 75.5L80.5 92.5M80.5 75.5L63.5 92.5" stroke="#4d566b" stroke-width="3"/></g></g>
+      <g><circle cx="236" cy="84" r="23" fill="#07080b"/><g class="wheel"><circle cx="236" cy="84" r="14" fill="#c7cedc"/><path d="M236 72V96M224 84H248M227.5 75.5L244.5 92.5M244.5 75.5L227.5 92.5" stroke="#4d566b" stroke-width="3"/></g></g>
+    </svg>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</header>
+
+<main class="garage" id="garazs">
+  <h2>A garázs</h2>
+  <p class="sub">Itt találod az összes autós oldalt. Kattints egy parkolóhelyre, és indulhatsz.</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+<footer>Garázs hub – az utolsó parkolóhely még üres.</footer>
+
+<button id="top" type="button" aria-label="Vissza az oldal tetejére"><span>&#8679;</span></button>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <button class="x" id="mx" type="button" aria-label="Bezárás">&times;</button>
+    <div class="plate"><i>H</i><b id="mp"></b></div>
+    <h3 id="mt"></h3>
+    <div id="md"></div>
+    <div class="url" id="mu"></div>
+    <div class="row">
+      <a class="btn go" id="mo" target="_blank" rel="noopener">Megnyitás új lapon</a>
+      <button class="btn alt" id="mc" type="button">Link másolása</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
